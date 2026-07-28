@@ -1,0 +1,27 @@
+<h1>Usuarios</h1>
+
+<p>Total: {{ usuarios.length }}</p>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Apellido Paterno</th>
+      <th>Correo</th>
+      <th>Teléfono</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (usuario of usuarios; track usuario.id) {
+      <tr>
+        <td>{{ usuario.id }}</td>
+        <td>{{ usuario.nombre }}</td>
+        <td>{{ usuario.apellidoPaterno }}</td>
+        <td>{{ usuario.correo }}</td>
+        <td>{{ usuario.telefono }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
