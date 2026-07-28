@@ -1,27 +1,92 @@
-<h1>Usuarios</h1>
+<div class="contenedor">
+  <h1>Usuarios</h1>
 
-<p>Total: {{ usuarios.length }}</p>
-
-<table border="1">
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Nombre</th>
-      <th>Apellido Paterno</th>
-      <th>Correo</th>
-      <th>Teléfono</th>
-    </tr>
-  </thead>
-
-  <tbody>
-    @for (usuario of usuarios; track usuario.id) {
+  <table class="tabla-usuarios">
+    <thead>
       <tr>
-        <td>{{ usuario.id }}</td>
-        <td>{{ usuario.nombre }}</td>
-        <td>{{ usuario.apellidoPaterno }}</td>
-        <td>{{ usuario.correo }}</td>
-        <td>{{ usuario.telefono }}</td>
+        <th>No.</th>
+        <th>Nombre</th>
+        <th>Apellido Paterno</th>
+        <th>Apellido Materno</th>
+        <th>Correo</th>
+        <th>Teléfono</th>
+        <th>CURP</th>
+        <th>RFC</th>
+        <th>Dirección</th>
+        <th>Fecha Nacimiento</th>
+        <th>Transacciones</th>
       </tr>
-    }
-  </tbody>
-</table>
+    </thead>
+
+    <tbody>
+      @for (usuario of usuarios; track usuario.id) {
+        <tr>
+          <td>{{ usuario.id }}</td>
+          <td>{{ usuario.nombre }}</td>
+          <td>{{ usuario.apellidoPaterno }}</td>
+          <td>{{ usuario.apellidoMaterno }}</td>
+          <td>{{ usuario.correo }}</td>
+          <td>{{ usuario.telefono }}</td>
+          <td>{{ usuario.curp }}</td>
+          <td>{{ usuario.rfc }}</td>
+          <td>{{ usuario.direccion }}</td>
+          <td>{{ usuario.fechaNacimiento }}</td>
+          <td>
+            <button
+              class="btn-transacciones"
+              (click)="mostrarTransacciones(usuario)">
+              Ver detalle
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <p>Total: {{ usuarios.length }}</p>
+</div>
+
+@if (mostrarModal) {
+
+  <div class="modal">
+
+    <div class="modal-contenido">
+
+      <h2>
+        Transacciones de {{ usuarioSeleccionado.nombre }} {{ usuarioSeleccionado.apellidoPaterno }} {{ usuarioSeleccionado.apellidoMaterno }}
+      </h2>
+
+      <table border="1">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Concepto</th>
+            <th>Monto</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (transaccion of usuarioSeleccionado.transacciones; track transaccion.id) {
+            <tr>
+              <td>{{ transaccion.id }}</td>
+              <td>{{ transaccion.concepto }}</td>
+              <td>$ {{ transaccion.monto }}</td>
+              <td>{{ transaccion.fecha }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <br>
+
+      <div class="contenedor-boton">
+        <button (click)="cerrarModal()">
+          Cerrar
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+}
