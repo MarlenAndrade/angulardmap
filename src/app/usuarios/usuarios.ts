@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UsuarioService } from '../services/usuario.service';
+import { Usuario } from '../models/usuario';
 
 @Component({
   selector: 'app-usuarios',
@@ -11,7 +12,11 @@ import { UsuarioService } from '../services/usuario.service';
 })
 export class Usuarios implements OnInit {
 
-  usuarios: any[] = [];
+  usuarios: Usuario[] = [];
+
+  // Variables para el modal
+  mostrarModal = false;
+  usuarioSeleccionado: any = null;
 
   constructor(
     private usuarioService: UsuarioService,
@@ -25,9 +30,17 @@ export class Usuarios implements OnInit {
 
         this.usuarios = [...data];
 
-        console.log('Length:', this.usuarios.length);
-
         this.cdr.detectChanges();
       });
+  }
+
+  mostrarTransacciones(usuario: any): void {
+    this.usuarioSeleccionado = usuario;
+    this.mostrarModal = true;
+  }
+
+  cerrarModal(): void {
+    this.mostrarModal = false;
+    this.usuarioSeleccionado = null;
   }
 }
